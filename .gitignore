@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+# never commit hosting credentials
+ftp*.json
+.vscode/sftp.json
+*.log
+.DS_Store
+# installer and its backups are not part of the repository
+setup_project.py
+*.bak

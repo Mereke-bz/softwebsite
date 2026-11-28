@@ -1,0 +1,25 @@
+{
+  "name": "sis01-personal-site",
+  "version": "0.1.0",
+  "description": "Personal website of Mereke Bazarbayev (SIS #01, KBTU)",
+  "scripts": {
+    "assets": "node scripts/build-assets.mjs",
+    "css": "tailwindcss -i src/input.css -o htdocs/css/styles.css --minify",
+    "build": "npm run assets && npm run css",
+    "watch": "tailwindcss -i src/input.css -o htdocs/css/styles.css --watch",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "check:content": "node scripts/check-content.mjs",
+    "check": "npm run check:i18n && npm run check:content",
+    "serve": "python3 -m http.server 8080 --directory htdocs"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@tailwindcss/cli": "^4.3.5",
+    "lucide-static": "^1.83.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true,
+  "type": "module"
+}

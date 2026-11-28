@@ -1,0 +1,44 @@
+# InfinityFree / Apache configuration (NFR-5, NFR-6)
+
+# --- Force HTTPS (enable SSL in the InfinityFree control panel first) ---
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+ErrorDocument 404 /404.html
+Options -Indexes
+
+# --- Correct types: UTF-8 text, ES modules, fonts ---
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .js .css .svg
+AddType text/javascript .js
+AddType font/woff2 .woff2
+AddType image/svg+xml .svg
+
+# --- Security headers ---
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self'; upgrade-insecure-requests; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set X-Frame-Options "DENY"
+  # HSTS: uncomment only after the SSL certificate is active and HTTPS works (review R11)
+  # Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# CSS/JS have no version numbers in their names, so browsers must revalidate
+# them (ETag) after each redeploy instead of keeping a stale copy (review 13a, corrected).
+<FilesMatch "\.(css|js)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</FilesMatch>
+
+# --- Caching (NFR-6). Fonts and icons rarely change; CSS/JS are short-lived. ---
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

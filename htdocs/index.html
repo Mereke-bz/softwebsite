@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mereke Bazarbayev — Computer &amp; Software Engineer, Math &amp; Informatics Tutor</title>
+  <meta name="description" content="Personal website of Mereke Bazarbayev: Computer Engineering &amp; Software student at KBTU, backend developer of ARYSTAN ONLINE 2.0 and UNT tutor in mathematics and informatics.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- FR-9: applies the saved theme before first paint (no flash). External file because CSP forbids inline scripts. -->
+  <script src="js/theme-init.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body class="min-h-screen">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2" data-i18n="a11y.skip">Skip to content</a>
+
+  <!-- FR-1, FR-9, FR-11 -->
+  <header class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4">
+      <a href="#top" class="font-mono text-sm font-semibold">mereke.b</a>
+
+      <nav class="hidden lg:block" data-i18n-attr="aria-label:nav.primary">
+        <ul class="flex items-center gap-1 text-sm">
+          <li><a class="nav-link rounded-md px-2 py-2 text-muted hover:text-ink aria-[current=true]:text-ink aria-[current=true]:underline" href="#about" data-i18n="nav.about">About</a></li>
+          <li><a class="nav-link rounded-md px-2 py-2 text-muted hover:text-ink aria-[current=true]:text-ink aria-[current=true]:underline" href="#teaching" data-i18n="nav.teaching">Teaching</a></li>
+          <li data-nav="projects"><a class="nav-link rounded-md px-2 py-2 text-muted hover:text-ink aria-[current=true]:text-ink aria-[current=true]:underline" href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a class="nav-link rounded-md px-2 py-2 text-muted hover:text-ink aria-[current=true]:text-ink aria-[current=true]:underline" href="#skills" data-i18n="nav.skills">Skills</a></li>
+          <li><a class="nav-link rounded-md px-2 py-2 text-muted hover:text-ink aria-[current=true]:text-ink aria-[current=true]:underline" href="#experience" data-i18n="nav.experience">Experience</a></li>
+          <li><a class="nav-link rounded-md px-2 py-2 text-muted hover:text-ink aria-[current=true]:text-ink aria-[current=true]:underline" href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <div class="hidden items-center gap-1 sm:flex" role="group" data-i18n-attr="aria-label:lang.label">
+          <button type="button" class="lang-btn min-h-11 min-w-11 rounded-md font-mono text-sm text-muted aria-pressed:bg-ink aria-pressed:text-bg" data-lang="en" aria-pressed="true" data-i18n-attr="aria-label:lang.en">EN</button>
+          <button type="button" class="lang-btn min-h-11 min-w-11 rounded-md font-mono text-sm text-muted aria-pressed:bg-ink aria-pressed:text-bg" data-lang="ru" aria-pressed="false" data-i18n-attr="aria-label:lang.ru">RU</button>
+          <button type="button" class="lang-btn min-h-11 min-w-11 rounded-md font-mono text-sm text-muted aria-pressed:bg-ink aria-pressed:text-bg" data-lang="kk" aria-pressed="false" data-i18n-attr="aria-label:lang.kk">KZ</button>
+        </div>
+        <button type="button" id="theme-toggle" class="inline-flex size-11 items-center justify-center rounded-md text-muted hover:text-ink" aria-label="Switch to dark theme" data-i18n-attr="aria-label:theme.toDark">
+          <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-moon"></use></svg>
+        </button>
+        <button type="button" id="menu-toggle" class="inline-flex size-11 items-center justify-center rounded-md lg:hidden" aria-expanded="false" aria-controls="mobile-menu" data-i18n-attr="aria-label:nav.menuOpen">
+          <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile drawer (FR-1). Hidden until the menu button is pressed. -->
+    <div id="mobile-menu" class="border-t border-line bg-bg px-4 pb-6 pt-2 lg:hidden" hidden>
+      <nav data-i18n-attr="aria-label:nav.primary">
+        <ul class="flex flex-col text-base">
+          <li><a class="block py-3" href="#about" data-i18n="nav.about">About</a></li>
+          <li><a class="block py-3" href="#teaching" data-i18n="nav.teaching">Teaching</a></li>
+          <li data-nav="projects"><a class="block py-3" href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a class="block py-3" href="#skills" data-i18n="nav.skills">Skills</a></li>
+          <li><a class="block py-3" href="#experience" data-i18n="nav.experience">Experience</a></li>
+          <li><a class="block py-3" href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="mt-4 flex items-center gap-2 border-t border-line pt-4 sm:hidden" role="group" data-i18n-attr="aria-label:lang.label">
+        <span class="mr-2 text-sm text-muted" data-i18n="lang.label" aria-hidden="true">Language</span>
+        <button type="button" class="lang-btn min-h-11 min-w-11 rounded-md border border-line font-mono text-sm aria-pressed:bg-ink aria-pressed:text-bg" data-lang="en" aria-pressed="true" data-i18n-attr="aria-label:lang.en">EN</button>
+        <button type="button" class="lang-btn min-h-11 min-w-11 rounded-md border border-line font-mono text-sm aria-pressed:bg-ink aria-pressed:text-bg" data-lang="ru" aria-pressed="false" data-i18n-attr="aria-label:lang.ru">RU</button>
+        <button type="button" class="lang-btn min-h-11 min-w-11 rounded-md border border-line font-mono text-sm aria-pressed:bg-ink aria-pressed:text-bg" data-lang="kk" aria-pressed="false" data-i18n-attr="aria-label:lang.kk">KZ</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="mx-auto max-w-3xl px-4">
+    <!-- FR-2: concise professional identity -->
+    <section id="top" class="flex flex-col-reverse gap-8 py-16 sm:flex-row sm:items-center sm:gap-10 sm:py-24" aria-labelledby="hero-name">
+      <div class="flex-1">
+        <p class="eyebrow" data-i18n="hero.location">Almaty, Kazakhstan · KBTU</p>
+        <h1 id="hero-name" class="text-4xl font-bold tracking-tight sm:text-5xl" data-i18n="hero.name">Mereke Bazarbayev</h1>
+        <p class="mt-3 font-mono text-sm text-muted">
+          <span data-i18n="hero.role1">Computer &amp; Software Engineer</span> · <span data-i18n="hero.role2">Math &amp; Informatics Tutor</span>
+        </p>
+        <p class="mt-6 max-w-prose text-lg leading-relaxed" data-i18n="hero.lead">I am a third-year Computer Engineering &amp; Software student at KBTU. I build backend systems with Java, Spring Boot and Django, and I prepare high-school students for the UNT in mathematics and informatics with my own tests and notes written in LaTeX. Both lines of work meet in ARYSTAN ONLINE 2.0, the educational testing platform I am developing now.</p>
+        <div class="no-print mt-8 flex flex-wrap gap-3">
+          <a href="#contact" class="btn-primary">
+            <span data-i18n="hero.contact">Get in touch</span>
+            <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-arrow-right"></use></svg>
+          </a>
+          <button type="button" id="print-cv" class="btn-ghost">
+            <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-printer"></use></svg>
+            <span data-i18n="hero.cv">Print CV</span>
+          </button>
+        </div>
+        <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm" data-render="profile-links"></ul>
+      </div>
+      <!-- Profile photo; if the file is missing, app.js shows the "MB" initials instead. -->
+      <figure id="avatar" class="relative size-40 shrink-0 overflow-hidden rounded-2xl border border-line bg-surface sm:h-64 sm:w-48">
+        <img id="avatar-img" src="assets/profile.jpg" width="600" height="800" class="size-full object-cover object-top" alt="Mereke Bazarbayev in front of the KBTU building in Almaty" data-i18n-attr="alt:hero.photoAlt" decoding="async">
+        <span id="avatar-fallback" class="absolute inset-0 flex items-center justify-center font-mono text-4xl font-semibold text-accent" aria-hidden="true" hidden>MB</span>
+      </figure>
+    </section>
+
+    <!-- FR-12 -->
+    <section id="about" class="reveal border-t border-line py-14" aria-labelledby="about-title">
+      <p class="eyebrow" aria-hidden="true">// about</p>
+      <h2 id="about-title" class="section-title" data-i18n="about.title">About me</h2>
+      <h3 class="mb-3 font-semibold" data-i18n="now.title">Now</h3>
+      <ul class="mb-10 space-y-2" data-render="now"></ul>
+      <div class="grid gap-8 sm:grid-cols-2" data-render="about"></div>
+    </section>
+
+    <!-- FR-6 -->
+    <section id="teaching" class="reveal border-t border-line py-14" aria-labelledby="teaching-title">
+      <p class="eyebrow" aria-hidden="true">// teaching</p>
+      <h2 id="teaching-title" class="section-title" data-i18n="teaching.title">Teaching</h2>
+      <p class="max-w-prose leading-relaxed" data-i18n="teaching.lead">I prepare high-school students for the Unified National Testing (UNT) in mathematics and informatics and mentor junior students at KBTU.</p>
+      <dl class="mt-8 grid gap-6 sm:grid-cols-3">
+        <div><dt class="font-semibold" data-i18n="teaching.math">Mathematics (UNT)</dt><dd class="mt-1 text-sm text-muted" data-i18n="teaching.mathText">UNT mathematics with my own practice tests and notes.</dd></div>
+        <div><dt class="font-semibold" data-i18n="teaching.cs">Informatics (UNT)</dt><dd class="mt-1 text-sm text-muted" data-i18n="teaching.csText">UNT informatics with problem sets I write in LaTeX.</dd></div>
+        <div><dt class="font-semibold" data-i18n="teaching.mentoring">Mentoring</dt><dd class="mt-1 text-sm text-muted" data-i18n="teaching.mentoringText">Helping junior KBTU students settle in: meetings and the student chat.</dd></div>
+      </dl>
+
+      <section id="quiz" class="card no-print mt-10" aria-labelledby="quiz-title">
+        <h3 id="quiz-title" class="font-semibold" data-i18n="quiz.title">Try a sample UNT question</h3>
+        <form id="quiz-form" class="mt-4" novalidate>
+          <p id="quiz-progress" class="font-mono text-xs text-muted"></p>
+          <fieldset class="mt-2">
+            <legend id="quiz-question" class="font-mono text-base"></legend>
+            <div id="quiz-options" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
+          </fieldset>
+          <div id="quiz-feedback" class="mt-4" aria-live="polite"></div>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <button type="submit" id="quiz-check" class="btn-primary" data-i18n="quiz.check">Check answer</button>
+            <button type="button" id="quiz-next" class="btn-ghost" hidden></button>
+          </div>
+        </form>
+        <a href="#contact" class="link mt-6 inline-block text-sm" data-contact-type="tutoring" data-i18n="teaching.cta">Request a lesson</a>
+      </section>
+    </section>
+
+    <!-- FR-3, FR-4. Hidden while data.js has no projects. -->
+    <section id="projects" class="reveal border-t border-line py-14" aria-labelledby="projects-title" hidden>
+      <p class="eyebrow" aria-hidden="true">// projects</p>
+      <h2 id="projects-title" class="section-title" data-i18n="projects.title">Projects</h2>
+      <div class="no-print mb-6 flex flex-wrap gap-2" role="group" data-i18n-attr="aria-label:projects.filter" data-render="project-filters"></div>
+      <ul class="grid gap-4 sm:grid-cols-2" data-render="projects"></ul>
+    </section>
+
+    <!-- FR-5 -->
+    <section id="skills" class="reveal border-t border-line py-14" aria-labelledby="skills-title">
+      <p class="eyebrow" aria-hidden="true">// skills</p>
+      <h2 id="skills-title" class="section-title" data-i18n="skills.title">Skills</h2>
+      <div class="no-print mb-6 flex flex-wrap gap-2" role="group" data-i18n-attr="aria-label:skills.filter" data-render="skill-filters"></div>
+      <ul class="flex flex-wrap gap-2" data-render="skills"></ul>
+    </section>
+
+    <!-- FR-7 -->
+    <section id="experience" class="reveal border-t border-line py-14" aria-labelledby="experience-title">
+      <p class="eyebrow" aria-hidden="true">// experience</p>
+      <h2 id="experience-title" class="section-title" data-i18n="experience.title">Education and experience</h2>
+      <ol class="relative space-y-8 border-l border-line pl-6" data-render="timeline"></ol>
+    </section>
+
+    <!-- FR-8, FR-10 -->
+    <section id="contact" class="reveal border-t border-line py-14" aria-labelledby="contact-title">
+      <p class="eyebrow" aria-hidden="true">// contact</p>
+      <h2 id="contact-title" class="section-title" data-i18n="contact.title">Contact</h2>
+      <p class="max-w-prose leading-relaxed" data-i18n="contact.lead">Write to me about a job or internship, a lesson or a joint project.</p>
+
+      <div id="direct-contacts" class="mt-6" hidden>
+        <h3 class="mb-2 text-sm font-semibold text-muted" data-i18n="contact.direct">Direct contacts</h3>
+        <ul class="flex flex-col gap-2 sm:flex-row sm:gap-4" data-render="contacts"></ul>
+      </div>
+
+      <form id="contact-form" class="no-print mt-8 grid gap-5" novalidate>
+        <p id="form-status" class="rounded-lg text-sm" role="status" aria-live="polite"></p>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="cf-name" class="text-sm font-semibold" data-i18n="contact.name">Your name</label>
+            <input id="cf-name" name="name" type="text" class="field" autocomplete="name" maxlength="60" required aria-describedby="cf-name-err" data-i18n-attr="placeholder:contact.namePh">
+            <p id="cf-name-err" class="mt-1 text-sm text-danger"></p>
+          </div>
+          <div>
+            <label for="cf-email" class="text-sm font-semibold" data-i18n="contact.email">Email</label>
+            <input id="cf-email" name="email" type="email" class="field" autocomplete="email" maxlength="120" required aria-describedby="cf-email-err" data-i18n-attr="placeholder:contact.emailPh">
+            <p id="cf-email-err" class="mt-1 text-sm text-danger"></p>
+          </div>
+        </div>
+        <div>
+          <label for="cf-type" class="text-sm font-semibold" data-i18n="contact.type">Topic</label>
+          <select id="cf-type" name="type" class="field" required aria-describedby="cf-type-err">
+            <option value="" data-i18n="contact.typeChoose">Choose a topic</option>
+            <option value="recruiting" data-i18n="contact.typeRecruiting">Job or internship</option>
+            <option value="tutoring" data-i18n="contact.typeTutoring">Lessons and tutoring</option>
+            <option value="collaboration" data-i18n="contact.typeCollab">Joint project</option>
+          </select>
+          <p id="cf-type-err" class="mt-1 text-sm text-danger"></p>
+        </div>
+        <div>
+          <label for="cf-message" class="text-sm font-semibold" data-i18n="contact.message">Message</label>
+          <textarea id="cf-message" name="message" rows="5" class="field" maxlength="2000" required aria-describedby="cf-message-err" data-i18n-attr="placeholder:contact.messagePh"></textarea>
+          <p id="cf-message-err" class="mt-1 text-sm text-danger"></p>
+        </div>
+        <!-- Honeypot against bots: hidden from people and screen readers. -->
+        <div class="hidden" aria-hidden="true">
+          <label for="cf-botcheck">Leave empty</label>
+          <input id="cf-botcheck" name="botcheck" type="checkbox" tabindex="-1">
+        </div>
+        <p class="text-sm text-muted" data-i18n="contact.privacy">Your message is sent through the Web3Forms service and is used only to reply to you. This website stores nothing.</p>
+        <div>
+          <button type="submit" id="cf-submit" class="btn-primary">
+            <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-send"></use></svg>
+            <span data-i18n="contact.submit">Send message</span>
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- FR-4 -->
+  <dialog id="project-dialog" class="m-auto w-[min(40rem,calc(100%-2rem))] rounded-xl border border-line bg-surface p-0 text-ink backdrop:bg-black/50" aria-labelledby="pd-title">
+    <div class="p-6">
+      <div class="flex items-start justify-between gap-4">
+        <h2 id="pd-title" class="text-xl font-semibold"></h2>
+        <button type="button" id="pd-close" class="inline-flex size-11 shrink-0 items-center justify-center rounded-md" data-i18n-attr="aria-label:projects.close">
+          <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-x"></use></svg>
+        </button>
+      </div>
+      <div id="pd-body" class="mt-4 space-y-4"></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center" role="status" aria-live="polite"></div>
+
+  <footer class="mt-10 border-t border-line">
+    <div class="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>© 2026 <span data-i18n="hero.name">Mereke Bazarbayev</span></p>
+      <ul class="no-print flex flex-wrap gap-x-5 gap-y-2">
+        <li><a class="hover:text-ink" href="credits.html" data-i18n="footer.credits">Credits and licences</a></li>
+        <li><a class="inline-flex items-center gap-1 hover:text-ink" href="#top"><span data-i18n="footer.top">Back to top</span><svg class="icon size-4" aria-hidden="true"><use href="icons/sprite.svg#i-arrow-up"></use></svg></a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

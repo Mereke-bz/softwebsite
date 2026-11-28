@@ -1,0 +1,38 @@
+====================================================================
+SIS #01 | FINAL SUBMISSION DEMO & DEPLOYMENT DETAILS
+====================================================================
+
+1. Public HTTPS URL:
+https://<YOUR_STUDENT_ID>.free.nf
+(replace with your real InfinityFree subdomain after deployment)
+
+2. GitHub Repository & Final Commit Identifier:
+Repository: https://github.com/<YOUR_USERNAME>/<YOUR_REPO_NAME>
+Final Commit Hash: <PASTE_FULL_OR_7_CHAR_COMMIT_SHA_HERE>
+
+3. Test Credentials:
+Not applicable. Authentication is excluded from the v1.0 scope
+(docs/T1_Requirements.md, "Exclusions"). Every section, the EN/RU/KZ
+switch and the UNT mini-quiz are public.
+
+4. Known Limitations (v1.0):
+- Static hosting: the site runs on the InfinityFree free tier with no
+  server-side code and no database. Content is edited in
+  htdocs/js/data.js and redeployed.
+- Language and theme preferences are kept in the browser's localStorage.
+  They reset if site data is cleared, and are not remembered in private
+  windows that block storage.
+- Contact form: client-side validation, then delivery by email through the
+  third-party service Web3Forms. Nothing is stored on the hosting server.
+  If Web3Forms is unreachable, the form shows an error and the work email.
+- Search engines index the English version only: other languages are
+  switched in the browser on a single page (design decision D2 in
+  docs/T3_Software_Design.md).
+- Fonts, icons and styles are self-hosted (no CDN), so the site does not
+  depend on external services except the contact form.
+- Without JavaScript the page shows the English text and static content;
+  language switching, quiz, filters and the form need JavaScript.
+- InfinityFree free hosting may show its own browser check on the first
+  visit and can be slower at peak times.
+
+Do not put passwords for personal, hosting or email accounts in this file.
